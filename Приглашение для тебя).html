@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ты и Я · Приглашение на свидание</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* чтобы текст не выделялся случайно */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffc0d5 100%);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* анимированные летающие сердечки */
+        .floating-heart {
+            position: fixed;
+            font-size: 1.8rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 8s linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* главная карточка */
+        .card {
+            background: rgba(255, 248, 245, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(255, 80, 120, 0.25), 0 10px 20px rgba(0, 0, 0, 0.05);
+            max-width: 650px;
+            width: 100%;
+            padding: 2rem 2rem 2.8rem;
+            text-align: center;
+            transition: 0.3s;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #b13e6b;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            word-break: keep-all;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            color: #d96c8e;
+            margin-bottom: 2rem;
+            border-bottom: 2px dotted #ffb7c7;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+            color: #a53662;
+        }
+
+        .date-place {
+            background: #fff0f3;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: 20px 0;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 500;
+            color: #b1426b;
+            font-size: 1rem;
+        }
+
+        .date-place span {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        /* таймер */
+        .timer-box {
+            background: #ffeef2;
+            border-radius: 48px;
+            padding: 18px 12px;
+            margin: 20px 0;
+        }
+
+        .timer-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #cc7a9a;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .time-block {
+            background: white;
+            border-radius: 30px;
+            padding: 8px 18px;
+            min-width: 80px;
+            box-shadow: 0 5px 12px rgba(177, 62, 107, 0.1);
+        }
+
+        .time-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #b23d68;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+color: #e28bad;
+            letter-spacing: 1px;
+        }
+
+        /* кнопки */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            font-size: 1.7rem;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.05);
+            font-family: inherit;
+        }
+
+        .btn-yes {
+            background: #ff8aaa;
+            color: white;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            border: 1px solid #ffb7cb;
+        }
+
+        .btn-yes:hover {
+            background: #ff6f95;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 80, 120, 0.3);
+        }
+
+        .btn-no {
+            background: #ece2e6;
+            color: #a75d7a;
+            border: 1px solid #ffcddb;
+            position: relative;
+            transition: 0.05s linear;
+        }
+
+        /* карта */
+        .map-container {
+            margin-top: 25px;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 320px;
+            border: 0;
+            display: block;
+        }
+
+        .resto-address {
+            background: #ffdee8;
+            padding: 12px;
+            border-radius: 28px;
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #a1335b;
+        }
+
+        .resto-address a {
+            color: #c2406b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #e4a1ba;
+        }
+
+         @media(max-width: 550px) {
+            .card {
+                padding: 1.5rem;
+            }
+             .btn {
+                font-size: 1.3rem;
+                padding: 12px 28px;
+            }
+            .time-number {
+                font-size: 1.8rem;
+            }
+            .time-block {
+                min-width: 65px;
+                padding: 5px 12px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>❤️ Романтичный вечер ❤️</h1>
+    <div class="sub">Только для тебя</div>
+
+    <div class="date-place">
+        <span>📅 Суббота, 11 апреля</span>
+        <span>⏰ 18:00</span>
+        <span>🎭 Театр</span>
+    </div>
+
+    <div class="timer-box">
+        <div class="timer-title">ДО НАШЕЙ ВСТРЕЧИ ОСТАЛОСЬ</div>
+        <div class="timer" id="countdown">
+            <div class="time-block"><div class="time-number" id="days">00</div><div class="time-label">Дней</div></div>
+            <div class="time-block"><div class="time-number" id="hours">00</div><div class="time-label">Часов</div></div>
+            <div class="time-block"><div class="time-number" id="minutes">00</div><div class="time-label">Минут</div></div>
+            <div class="time-block"><div class="time-number" id="seconds">00</div><div class="time-label">Секунд</div></div>
+        </div>
+    </div>
+
+    <div class="question">Ты пойдёшь со мной на свидание? 💌</div>
+
+    <div class="buttons">
+        <button class="btn btn-yes" id="yesBtn">ДА! ❤️</button>
+        <button class="btn btn-no" id="noBtn">Нет 🥺</button>
+    </div>
+
+    <!-- Блок карты, скрыт изначально -->
+    <div id="mapBlock" class="map-container">
+         <iframe 
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1152.2214872927593!2d20.492108772808074!3d54.71942263020524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46e33df8da5f3e1f%3A0x4f6517f5c70a08fd!2z0JrQsNC70LjQvdC40L3Qs9GA0LDQtNGB0LrQuNC5INC-0LHQu9Cw0YHRgtC90L7QuSDQtNGA0LDQvNCw0YLQuNGH0LXRgdC60LjQuSDRgtC10LDRgtGA!5e0!3m2!1sru!2sru!4v1774779726066!5m2!1sru!2sru"  
+             allowfullscreen="" 
+             loading="lazy" 
+             referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="resto-address">
+            📍 «Драматический Театр», пр. Мира 4,
+
+            <a href="https://maps.app.goo.gl/zMfM6YxKE2XEzoG4A" target="_blank">Открыть в Google Картах →</a>
+        </div>
+    </div>
+    <div class="footer-note">✨ Нажми «ДА» — увидишь место встречи ✨</div>
+</div>
+
+<script>
+    // ---------- 1. ТАЙМЕР (дата: 11 апреля 2026, 18:00) ----------
+    // Вы можете изменить дату здесь (год, месяц, день, час, минута)
+    const targetDate = new Date(2026, 3, 11, 18, 0, 0); // Апрель = 3 (месяцы от 0)
+    
+    function updateTimer() {
+        const now = new Date();
+        const diff = targetDate - now;
+        
+        if (diff <= 0) {
+            // Если время уже прошло
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            // Можно добавить сообщение
+            const timerDiv = document.querySelector('.timer-title');
+            if(timerDiv && !document.getElementById('expiredMsg')) {
+                const msg = document.createElement('div');
+                msg.id = 'expiredMsg';
+                msg.style.marginTop = '10px';
+                msg.style.fontWeight = 'bold';
+                msg.style.color = '#b13e6b';
+                msg.innerText = '✨ Время встречи уже наступило! Жду тебя ✨';
+                document.querySelector('.timer-box').appendChild(msg);
+            }
+            return;
+        }
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+    
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    
+    // ---------- 2. КНОПКА "ДА" - ПОКАЗАТЬ КАРТУ ----------
+    const yesBtn = document.getElementById('yesBtn');
+    const mapBlock = document.getElementById('mapBlock');
+    let mapShown = false;
+    
+    yesBtn.addEventListener('click', () => {
+        if (!mapShown) {
+            mapBlock.style.display = 'block';
+            mapShown = true;
+            // Плавный скролл к карте
+            setTimeout(() => {
+                mapBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            // Добавим взрыв конфетти (маленький эффект)
+            createConfetti();
+        } else {
+            // Если карта уже открыта, просто подсветим адрес
+            const addrDiv = document.querySelector('.resto-address');
+            addrDiv.style.transform = 'scale(1.02)';
+            setTimeout(() => { addrDiv.style.transform = ''; }, 300);
+        }
+    });
+    
+    // простой эффект сердечек-конфетти
+    function createConfetti() {
+        for (let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '🌸', '✨', '💕'][Math.floor(Math.random() * 5)];
+            heart.classList.add('floating-heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 30 + 16) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.opacity = Math.random() * 0.7 + 0.4;
+document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+    }
+    
+    // ---------- 3. КНОПКА "НЕТ" УБЕГАЕТ ПРИ НАВЕДЕНИИ ----------
+    const noBtn = document.getElementById('noBtn');
+    const buttonsContainer = document.querySelector('.buttons');
+    
+    // Функция случайного смещения в пределах контейнера
+    function moveNoButton() {
+        const containerRect = buttonsContainer.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        // Родитель .buttons имеет position relative, а кнопка - абсолютное позиционирование во время бегства
+        // Чтобы кнопка не выходила за пределы контейнера
+        if (!noBtn.style.position || noBtn.style.position !== 'absolute') {
+            // Сохраняем исходное статическое положение, чтобы потом вернуть? 
+            // Но мы будем перемещать только при наведении, а после ухода мыши возвращаем на место
+            // Чтобы не ломать верстку, сохраним исходные данные
+            if (!noBtn.hasAttribute('data-original-left')) {
+                const parentStyle = window.getComputedStyle(buttonsContainer);
+                const parentPaddingLeft = parseFloat(parentStyle.paddingLeft) || 0;
+                // Запоминаем начальную позицию относительно родителя (при статике)
+                const originalOffsetLeft = noBtn.offsetLeft;
+                const originalOffsetTop = noBtn.offsetTop;
+                noBtn.setAttribute('data-original-left', originalOffsetLeft);
+                noBtn.setAttribute('data-original-top', originalOffsetTop);
+            }
+        }
+        
+        // Переводим в absolute, если еще нет
+        if (noBtn.style.position !== 'absolute') {
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = noBtn.getAttribute('data-original-left') + 'px';
+            noBtn.style.top = noBtn.getAttribute('data-original-top') + 'px';
+            noBtn.style.margin = '0';
+            buttonsContainer.style.position = 'relative';
+            buttonsContainer.style.minHeight = '80px';
+        }
+        
+        const containerWidth = buttonsContainer.clientWidth;
+        const containerHeight = buttonsContainer.clientHeight;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        
+        // безопасные границы (не вылезать за край)
+        let maxLeft = Math.max(0, containerWidth - btnWidth);
+        let maxTop = Math.max(0, containerHeight - btnHeight);
+        
+        let newLeft = Math.random() * maxLeft;
+        let newTop = Math.random() * maxTop;
+        
+        noBtn.style.left = newLeft + 'px';
+        noBtn.style.top = newTop + 'px';
+        noBtn.style.transition = 'left 0.1s ease, top 0.1s ease';
+    }
+    
+    // Возврат к исходной позиции (когда мышь покидает кнопку)
+    function resetNoButtonPosition() {
+        if (noBtn.style.position === 'absolute') {
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            noBtn.style.transition = '';
+            // возвращаем исходные margin и прочее
+            noBtn.style.margin = '';
+            // можно проверить, чтобы родитель не оставался с лишним min-height
+            if (buttonsContainer.style.minHeight) {
+                // сбросим, но аккуратно
+                buttonsContainer.style.minHeight = '';
+            }
+        }
+    }
+    
+    // При наведении мыши убегаем
+    noBtn.addEventListener('mouseenter', (e) => {
+        // Чтобы кнопка не убегала, если карта открыта? нет, пусть даже так
+        moveNoButton();
+    });
+    
+    // Когда мышь уходит с кнопки — возвращаем её на исходную позицию (не сразу, чуть с задержкой, чтобы если быстро наводить не дергалась)
+    noBtn.addEventListener('mouseleave', () => {
+        resetNoButtonPosition();
+    });
+    
+    // Дополнительно: при клике на "Нет" (если вдруг поймают) показываем милое сообщение
+    noBtn.addEventListener('click', () => {
+        alert('💕Эй! Пошли на свидание! Скорей жми на кнопку <<ДА>> 💕');
+        createConfetti(); // маленькое сердечное утешение
+    });
+    // на случай мобильных устройств: touchmove / touchstart (чтобы на телефоне тоже сбегала)
+    noBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        moveNoButton();
+        // небольшое дрожание при касании
+        setTimeout(() => resetNoButtonPosition(), 500);
+    });
+    
+    // Если окно изменит размер, сбросим позицию, чтобы не ломалась вёрстка
+    window.addEventListener('resize', () => {
+        resetNoButtonPosition();
+        // если карта открыта — ничего страшного
+    });
+    
+    // начальное скрытие карты
+    mapBlock.style.display = 'none';
+    
+    // Добавим автоматически плавающие сердечки на фоне (для настроения)
+    function startBackgroundHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💗', '🌸', '🌹', '💘'][Math.floor(Math.random() * 5)];
+            heart.classList.add('floating-heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 24 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            heart.style.opacity = 0.5;
+            heart.style.zIndex = 0;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 9000);
+        }, 1800);
+    }
+    startBackgroundHearts();
+</script>
+</body>
+</html>
